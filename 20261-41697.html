@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product {
+            background-color: white;
+            border: 1px solid gray;
+            padding: 20px;
+            width: 150px;
+            border-radius: 5px;
+        }
+
+        .cart {
+            background-color: white;
+            width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Shopping Cart</h1>
+    <h2>Products</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <h3>Laptop Bag</h3>
+            <p>2000</p>
+            <button onclick="addProduct('Laptop Bag', 2000)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <h3>Headphones</h3>
+            <p>1500</p>
+            <button onclick="addProduct('Headphones', 1500)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <h3>Computer Mouse</h3>
+            <p>800</p>
+            <button onclick="addProduct('Computer Mouse', 800)">
+                Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+    <div class="cart">
+
+        <h2>My Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <h3>Total Price: Rs. <span id="total">0</span></h3>
+
+    </div>
+
+    <script>
+
+        let total = 0;
+
+        function addProduct(name, price) {
+
+            let item = document.createElement("p");
+
+            item.innerHTML = name + " - Rs. " + price + " ";
+
+            let button = document.createElement("button");
+
+            button.innerHTML = "Remove";
+
+            button.onclick = function() {
+                item.remove();
+                total = total - price;
+                document.getElementById("total").innerHTML = total;
+            };
+
+            item.appendChild(button);
+
+            document.getElementById("cartItems").appendChild(item);
+
+            total = total + price;
+
+            document.getElementById("total").innerHTML = total;
+        }
+
+    </script>
+
+</body>
+</html>
+
